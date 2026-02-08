@@ -1,0 +1,473 @@
+{
+  "info": {
+    "_postman_id": "finance-tracker-collection",
+    "name": "Finance Tracker API",
+    "description": "API collection for Finance Tracker Web App with Google Sheets integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Google OAuth Login",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/google",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "google"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID",
+                "description": "Session cookie after successful login"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "me"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Get All Transactions",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "transactions"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Transactions with Filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/transactions?month=2026-02&account=ACC-MANDIRI&type=expense",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "transactions"],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2026-02"
+                },
+                {
+                  "key": "account",
+                  "value": "ACC-MANDIRI"
+                },
+                {
+                  "key": "type",
+                  "value": "expense"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-02-08\",\n  \"type\": \"expense\",\n  \"category\": \"Food\",\n  \"amount\": 150000,\n  \"source_account_id\": \"ACC-MANDIRI\",\n  \"destination_account_id\": null,\n  \"note\": \"Lunch at restaurant\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "transactions"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Investment Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-02-08\",\n  \"type\": \"investment\",\n  \"category\": \"Mutual Fund\",\n  \"amount\": 5000000,\n  \"source_account_id\": \"ACC-MANDIRI\",\n  \"destination_account_id\": \"ACC-BIBIT\",\n  \"investment_symbol\": \"BIBIT001\",\n  \"units\": 100,\n  \"note\": \"Investment in equity fund\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/transactions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "transactions"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add New Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"category\": \"Entertainment\",\n  \"description\": \"Movies, concerts, etc.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/categories",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "categories"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Get All Accounts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/accounts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "accounts"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "item": [
+        {
+          "name": "Get Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "settings"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Settings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"MAX_PIUTANG\": 10000000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/settings",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "settings"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Debts",
+      "item": [
+        {
+          "name": "Add Debt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"debt_type\": \"hutang\",\n  \"person_name\": \"John Doe\",\n  \"principal_amount\": 2000000,\n  \"due_date\": \"2026-12-31\",\n  \"source_account_id\": \"ACC-MANDIRI\",\n  \"note\": \"Loan for business\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/debts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "debts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Credit/Piutang",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"debt_type\": \"piutang\",\n  \"person_name\": \"Jane Smith\",\n  \"principal_amount\": 1500000,\n  \"due_date\": \"2026-06-30\",\n  \"source_account_id\": \"ACC-MANDIRI\",\n  \"note\": \"Money owed by friend\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/debts",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "debts"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Payment to Debt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"payment_date\": \"2026-02-08\",\n  \"amount\": 500000,\n  \"to_account_id\": \"ACC-MANDIRI\",\n  \"note\": \"Partial payment\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/debts/DEBT-XXXXXX/payments",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "debts", "DEBT-XXXXXX", "payments"],
+              "variable": [
+                {
+                  "key": "debtId",
+                  "value": "DEBT-XXXXXX",
+                  "description": "Replace with actual debt ID"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Summary",
+      "item": [
+        {
+          "name": "Get Financial Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "summary"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Monthly Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "connect.sid=s%3AYOUR_SESSION_ID"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/summary?month=2026-02",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "summary"],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2026-02"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Webhook",
+      "item": [
+        {
+          "name": "Add Transaction via Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-02-08\",\n  \"type\": \"expense\",\n  \"category\": \"Transport\",\n  \"amount\": 75000,\n  \"source_account_id\": \"ACC-JAGO\",\n  \"destination_account_id\": null,\n  \"note\": \"Taxi fare\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/public/webhook/transactions?api_key={{webhookApiKey}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "public", "webhook", "transactions"],
+              "query": [
+                {
+                  "key": "api_key",
+                  "value": "{{webhookApiKey}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "description": "Base URL for the API"
+    },
+    {
+      "key": "webhookApiKey",
+      "value": "your-webhook-api-key",
+      "description": "API key for webhook endpoints"
+    }
+  ]
+}
